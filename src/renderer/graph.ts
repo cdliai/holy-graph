@@ -22,7 +22,7 @@ import {
   forceY,
   forceZ,
 } from "d3-force-3d";
-import type { Dataset, FileMeta, Cluster } from "../schema";
+import type { Dataset, Cluster } from "../schema";
 import type { Replay, CommitEvent } from "./state";
 
 import {
