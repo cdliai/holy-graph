@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 
 import { loadConfig } from "../config/loader.js";
 import { CliError, errors } from "./errors.js";
+import { VERSION } from "../version.js";
 import { runServe } from "./serve.js";
 import { runExport } from "./export.js";
 import { runMcp } from "./mcp.js";
@@ -38,8 +39,6 @@ EXAMPLES
   hgraph --out viz.html                        # export to shareable HTML
   hgraph mcp                                   # start MCP server for AI tools`;
 
-// Hardcoded during build; bumped alongside package.json.
-const VERSION = "1.1.0";
 
 /** Find top-level Git root directory, allowing invocation inside subdirectories. */
 export function findGitRoot(startDir: string): string | null {

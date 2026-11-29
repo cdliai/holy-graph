@@ -3,6 +3,7 @@
 // Compatible with Cursor, Claude Code, Antigravity, and any MCP client.
 
 import type { Dataset } from "../schema/v1.js";
+import { VERSION } from "../version.js";
 import {
   TOOL_DEFINITIONS,
   handleGetCochangeNeighbors,
@@ -104,7 +105,7 @@ export class McpServer {
           },
           serverInfo: {
             name: "@cdli/holy-graph",
-            version: "1.0.0",
+            version: VERSION,
           },
         };
 
