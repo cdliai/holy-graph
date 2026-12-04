@@ -183,7 +183,17 @@ export function findFileInDataset(dataset: Dataset, inputPath: string): FileMeta
   for (const f of dataset.files) {
     if (f.path.endsWith("/" + clean)) return f;
   }
-  return null;
+
+  // 4. Absolute or otherwise prefixed input (e.g. "/home/me/repo/src/a.ts"
+  //    for dataset path "src/a.ts"): the dataset path is a suffix of the
+  //    input. Prefer the longest such path to avoid matching a bare basename.
+  let best: FileMeta | null = null;
+  for (const f of dataset.files) {
+    if (clean.endsWith("/" + f.path) && (!best || f.path.length > best.path.length)) {
+      best = f;
+    }
+  }
+  return best;
 }
 
 /**

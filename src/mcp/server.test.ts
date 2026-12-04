@@ -3,6 +3,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createFixtureRepo, type FixtureRepo } from "../../tests/helpers/fixture-repo.js";
 import { extract } from "../extract/index.js";
 import { McpServer } from "./server.js";
+import { VERSION } from "../version.js";
 
 describe("MCP Server", () => {
   let fixture: FixtureRepo;
@@ -64,6 +65,7 @@ describe("MCP Server", () => {
     expect(parsed.result.protocolVersion).toBe("2024-11-05");
     expect(parsed.result.capabilities.tools).toBeDefined();
     expect(parsed.result.serverInfo.name).toBe("@cdli/holy-graph");
+    expect(parsed.result.serverInfo.version).toBe(VERSION);
   });
 
   it("handles tools/list method", async () => {

@@ -2,7 +2,7 @@
 
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -79,7 +79,7 @@ describe("holy-graph CLI", () => {
     const out = resolve(repo.path, "viz.html");
 
     // Invoke CLI with cwd set to the nested directory and no explicit path argument
-    const { stdout, exitCode } = runSync(["--out", out], nestedDir);
+    const { exitCode } = runSync(["--out", out], nestedDir);
     expect(exitCode).toBe(0);
     expect(existsSync(out)).toBe(true);
   });
